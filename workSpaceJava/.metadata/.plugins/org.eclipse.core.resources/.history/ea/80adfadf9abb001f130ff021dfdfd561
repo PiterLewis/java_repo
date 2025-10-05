@@ -1,0 +1,41 @@
+package BattleTerminal;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class Tablero {
+    private int filas;
+    private int columnas;
+    private JButton[][] casillas;
+    private JFrame frame;
+
+    public Tablero(int tamaño) {
+        this.filas = tamaño;
+        this.columnas = tamaño;
+
+        frame = new JFrame("Battle Royale");
+        frame.setLayout(new GridLayout(filas, columnas));
+        casillas = new JButton[filas][columnas];
+
+        inicializarCasillas();
+    }
+
+    private void inicializarCasillas() {
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                casillas[i][j] = new JButton();
+                casillas[i][j].setBackground(Color.LIGHT_GRAY);
+                frame.add(casillas[i][j]);
+            }
+        }
+        frame.setSize(800, 800);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+
+    public void actualizarPosicionJugador(Jugador jugador, int[] posicion) {
+        int fila = posicion[0];
+        int columna = posicion[1];
+        casillas[fila][columna].setBackground(Color.GREEN);
+    }
+}

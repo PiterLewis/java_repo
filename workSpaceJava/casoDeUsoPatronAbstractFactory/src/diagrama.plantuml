@@ -1,0 +1,115 @@
+@startuml PatronAbstractFactorySingleton
+
+' Definición de enumeraciones
+enum World {
+  LEVEL1(1)
+  LEVEL2(2)
+  +getComplexFactor(): int
+}
+
+' Definición de interfaces
+interface Enemy {
+  +getName(): String
+  +getPower(): int
+  +getLives(): int
+}
+
+interface Daemon {
+  +getColor(): String
+}
+
+interface Witch {
+  +getMagicPower(): String
+}
+
+interface AbstractEnemyFactory {
+  +createDaemon(): Daemon
+  +createWitch(): Witch
+}
+
+' Relaciones de herencia
+Daemon --|> Enemy
+Witch --|> Enemy
+
+' Clases concretas de enemigos
+class World1Daemon {
+  -name: String = "Daemon"
+  -power: int = 10
+  -lives: int = 1
+  -color: String = "rojo"
+  +toString(): String
+}
+
+class World1Witch {
+  -name: String = "Witch"
+  -power: int = 15
+  -lives: int = 2
+  -magicPower: String = "Magic wand"
+  +toString(): String
+}
+
+class World2Daemon {
+  -name: String = "Big Daemon"
+  -power: int = 20
+  -lives: int = 2
+  -color: String = "verde"
+  +toString(): String
+}
+
+class World2Witch {
+  -name: String = "Big Witch"
+  -power: int = 30
+  -lives: int = 4
+  -magicPower: String = "Magic wand and magic broom"
+  +toString(): String
+}
+
+' Implementación de interfaces
+World1Daemon ..|> Daemon
+World1Witch ..|> Witch
+World2Daemon ..|> Daemon
+World2Witch ..|> Witch
+
+' Fábricas concretas
+class FirstWorldFactory {
+  +createDaemon(): Daemon
+  +createWitch(): Witch
+}
+
+class SecondWorldFactory {
+  +createDaemon(): Daemon
+  +createWitch(): Witch
+}
+
+' Implementación de Abstract Factory
+FirstWorldFactory ..|> AbstractEnemyFactory
+SecondWorldFactory ..|> AbstractEnemyFactory
+
+' Singleton GameController
+class GameController {
+  -instance: GameController
+  -currentFactory: AbstractEnemyFactory
+  -daemonCount: int
+  -witchCount: int
+  -random: Random
+  -GameController()
+  +getInstance(): GameController
+  +setFactory(factory: AbstractEnemyFactory): void
+  +play(): void
+  -generateRandomEnemies(count: int, daemonProbability: float): void
+  -printStatistics(): void
+}
+
+' Relaciones de uso
+GameController --> AbstractEnemyFactory
+FirstWorldFactory --> World1Daemon
+FirstWorldFactory --> World1Witch
+SecondWorldFactory --> World2Daemon
+SecondWorldFactory --> World2Witch
+World1Daemon --> World
+World1Witch --> World
+World2Daemon --> World
+World2Witch --> World
+
+
+@enduml

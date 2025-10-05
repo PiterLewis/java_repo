@@ -1,0 +1,34 @@
+package practica6;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Scheduler{
+	
+	private List<Process> miLista; 
+	private Integer maxProcesses;
+	
+	public Scheduler(Integer maxProcesses) {
+		this.miLista = new ArrayList();
+		this.maxProcesses = maxProcesses;
+	}
+	
+	public static void main(String[] args) {
+		Process programa1 = new Process(2, "programaNormal");
+		Process programa2 = new RealTimeProgram("tiempoReal");
+		Process programa3 = new BackGroundProgram("segundoPlano");
+		
+		Scheduler planificador = new Scheduler(3);
+		planificador.add(programa1);
+		planificador.add(programa2);
+		planificador.add(programa3);
+		System.out.println(planificador.next());
+		System.out.println(planificador.next());
+		planificador.add(programa3);
+		System.out.println(planificador.next());
+		planificador.add(programa2);
+		System.out.println(planificador.next());
+		System.out.println(planificador.next());
+		//Se devuelve el proceso nulo en caso de no tener procesos
+		System.out.println(planificador.next()); 
+	}
+}

@@ -1,0 +1,12 @@
+package BattleTerminal;
+
+public class Ingeniero extends Jugador {
+    public Ingeniero(String nombre) {
+        super(nombre, 110, new CanionPlasma("CanionPlasma", 100);
+    }
+
+    @Override
+    public void usarHabilidad() {
+        System.out.println("Colocando trampas");
+    }
+}

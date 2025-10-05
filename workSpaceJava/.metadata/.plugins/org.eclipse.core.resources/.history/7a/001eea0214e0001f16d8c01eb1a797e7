@@ -1,0 +1,106 @@
+package models;
+
+import java.time.LocalDate;
+
+/**
+ * Clase que representa una tarea dentro del gestor de tareas.
+ */
+public class Task {
+    private static int idCounter = 1; // Contador estático para generar IDs únicos
+
+    private final int id;
+    private String title;
+    private String description;
+    private LocalDate dueDate;
+    private String category;
+    private Priority priority;
+    private boolean completed;
+
+    /**
+     * Constructor de la clase Task.
+     *
+     * @param title       Título de la tarea.
+     * @param description Descripción opcional de la tarea.
+     * @param dueDate     Fecha de vencimiento de la tarea.
+     * @param category    Categoría de la tarea.
+     * @param priority    Prioridad de la tarea.
+     */
+    public Task(String title, String description, LocalDate dueDate, String category, Priority priority) {
+        this.id = idCounter++; // Asigna el ID y lo incrementa para la siguiente tarea
+        this.title = title;
+        this.description = description;
+        this.dueDate = dueDate;
+        this.category = category;
+        this.priority = priority;
+        this.completed = false; // Por defecto, una tarea inicia como no completada
+    }
+
+    // Getters y Setters
+    public int getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public Priority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void markAsCompleted() {
+        this.completed = true;
+    }
+
+    /**
+     * Representación en String de la tarea.
+     *
+     * @return Cadena con detalles de la tarea.
+     */
+    @Override
+    public String toString() {
+        return "ID: " + id +
+                " | Título: " + title +
+                " | Descripción: " + description +
+                " | Fecha Límite: " + dueDate +
+                " | Categoría: " + category +
+                " | Prioridad: " + priority +
+                " | Estado: " + (completed ? "Completada" : "Pendiente");
+    }
+}

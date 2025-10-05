@@ -1,0 +1,155 @@
+package practica3;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.List;
+
+public class Fecha implements Comparable<Fecha>{
+	
+	public final static String[] MESES = {"Enero", "Febrero", "Marzo",
+			"Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre",
+			"Noviembre", "Diciembre"};
+	private Integer day;
+	private Integer month;
+	private Integer year;
+	//constructores
+	public Fecha() {
+		this(java.util.Calendar.getInstance().get(Calendar.DAY_OF_MONTH));
+	}
+	public Fecha(String day) {
+			this(Integer.parseInt(day));
+	}
+	public Fecha(Integer day) {
+			this(day, java.util.Calendar.getInstance().get(Calendar.MONTH)+1);
+	}
+	public Fecha(Integer day, Integer month) {
+		this(day, month, java.util.Calendar.getInstance().get(Calendar.YEAR));
+	}
+	public Fecha(Integer day, Integer month, Integer year) {
+			this.day = day;
+			this.month = month;
+			this.year = year;
+	}
+	//getters y setters
+	public Integer getDay() {
+		return this.day;
+	}
+	public void setDay(Integer day) {
+			this.day = day;
+	}
+	public Integer getMonth() {
+		return this.month;
+	}
+	public void setMonth(Integer month) {
+			this.month = month;
+	}
+	public Integer getYear() {
+		return this.year;
+	}
+	public void setYear(Integer year) {
+		this.year = year;
+	}
+	//devuelve el nombre del mes que se corresponde con el número pasadocomo parámetro
+	private String numMesANombre(int numMes) {
+		return MESES[numMes-1];
+	}
+	public String toString() {
+		return this.day + " de " + numMesANombre(this.month) + " de " +this.year;
+	}
+	//comparación de la fecha actual con la fecha pasada como parámetro	
+	//si fecha parámetro es mayor devuelve -1
+	//si las fechas son iguales devuelve 0
+	//si la fecha parámetro es menor devuelve 1
+	@Override
+	public int compareTo(Fecha otraFecha) {
+		int comparacion;
+		if (this.year > otraFecha.year)
+			comparacion = 1;
+		else if (this.year < otraFecha.year)
+			comparacion = -1;
+		else if (this.month > otraFecha.month)
+			comparacion = 1;
+		else if (this.month < otraFecha.month)
+			comparacion = -1;
+		else if (this.day > otraFecha.day)
+			comparacion = 1;
+		else if (this.day < otraFecha.day)
+			comparacion = -1;
+		else
+			comparacion = 0;
+		return comparacion;
+		}
+	//devuelve true si la fecha es anterior a la pasada como parámetro
+	public boolean esAnterior(Fecha otraFecha) {
+		return this.compareTo(otraFecha) < 0 ;
+	}
+	//devuelve true si la fecha es posterior a la pasada como parámetro
+	public boolean esPosterior(Fecha otraFecha) {
+		return this.compareTo(otraFecha) > 0;
+	}
+	//devuelve el número de días que tiene el mes
+	//si no se le pasan parámetros al método, este emplea los valores delobjeto fecha creado
+	public Integer diasMes() {
+		return diasMes(this.year, this.month);
+	}
+	// si el método recibe parámetros
+	public Integer diasMes(Integer year, Integer month) {
+		Integer dia = 30;
+		switch (this.month) {
+			case 1:
+			case 3:
+			case 5:
+			case 7:
+			case 8:
+			case 10:
+			case 12:
+			dia = 31;
+			break;
+			//en caso de que el mes sea febrero se comprueba si setrata de un año bisiesto
+			case 2:
+				if ((this.year % 4 == 0) && ((this.year % 100 !=
+				0) || (this.year % 400 == 0)))
+					dia = 29;
+				else
+					dia = 28;
+				break;
+		}
+		return dia;
+}
+//devuelve true si el objeto pasado como parámetro es una fecha y esigual al objeto que llama a dicho método
+	public boolean equals(Object o) {
+		boolean iguales = false;
+		//comprobación de si el objeto o es una instancia de la clase Fecha
+		if (o instanceof Fecha) {
+			Fecha otraFecha = (Fecha) o;//casting de o a Fecha
+			iguales = this.compareTo(otraFecha) == 0;//se comparan ambas fechas
+		}
+		return iguales;
+		}
+	public static void main(String[] args) {
+		//objeto que almacena la fecha actual porque al crearlo norecibe parámetros
+		Fecha today = new Fecha();
+		System.out.println(today+ " cuyo mes tiene "+today.diasMes()+ "días");
+//objeto que almacena la fecha 7-10-2023, porque solo recibe como parámetro el número del día entonces toma el mes y el año actuales
+		Fecha octubre7 = new Fecha(7);
+		System.out.println(octubre7);
+//objeto que almacena la fecha 10-10-2023, se le pasó solo el mes y el día, como año tomó el actual al no especificárselo
+		Fecha octubre10 = new Fecha(10,10);
+		System.out.println(octubre10);
+//objeeto que almacena la fecha 10-10-2003
+		Fecha octubre10Del2003 = new Fecha(10,10,2003);
+		System.out.println(octubre10Del2003);
+//compara si el 7-10 es anterior al 10-10
+		if (octubre7.esAnterior(octubre10))
+			System.out.println("la fecha " +octubre7+ " es anteriora "+octubre10);
+//se crea una lista de fechas y se añaden los objetos Fechacreados
+		List<Fecha> fechas = new ArrayList<Fecha>();
+		fechas.add(octubre7);
+		fechas.add(octubre10);
+		fechas.add(octubre10Del2003);
+		System.out.println("fechas desordenadas "+ fechas);
+//el método sort ordena los elementos de una lista empleando el método compareTo
+		Collections.sort(fechas);
+		System.out.println("fechas ordenadas " + fechas);
+	}
+}

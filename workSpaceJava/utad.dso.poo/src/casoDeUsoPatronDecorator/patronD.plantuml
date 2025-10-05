@@ -1,0 +1,95 @@
+@startuml
+
+
+   
+interface RewardComponent {
++getDescription(): String
+}
+
+abstract class RewardDecorator {
+   -RewardComponent rewardComponent
+   +RewardDecorator(RewardComponent)
+   +getDescription(): String
+   +getPreviousComponent(): RewardComponent
+   +getBaseComponent(): RewardComponent
+}
+
+class KinderGardenBaby {
+  -String firstName
+  -String nickName
+  -int age
+  +KinderGardenBaby(String)
+  +KinderGardenBaby(String, int)
+  +KinderGardenBaby(String, String, int)
+  +getDescription(): String
+  +getFirstName(): String
+  +getNickName(): String
+  +getAge(): int
+  +setFirstName(String)
+  +setNickName(String)
+  +setAge(int)
+  +toString(): String
+ }
+
+class StickerRewardComponent {
+  +StickerRewardComponent(RewardComponent)
+  +getDescription(): String
+}
+
+class CertificateReward {
+  +CertificateReward(RewardComponent)
+  +getDescription(): String
+}
+
+class WeekReward {
+  +WeekReward(RewardComponent)
+  +getDescription(): String
+}
+
+class BookReward {
+  -Book book
+  +BookReward(RewardComponent, Book)
+  +getDescription(): String
+}
+
+class Book {
+	-String title
+	-String author
+	-BookState state
+	+Book(String, String, BookState)
+	+getTitle(): String
+	+setTitle(String)
+	+getAuthor(): String
+	+setAuthor(String)
+	+getState(): BookState
+	+setState(BookState)
+	+toString(): String
+}
+
+enum BookState {
+   NILOABRIO
+   ESTABIEN
+   NOESTAMAL
+   MALESTADO
+   SELOCOMIOELPERRO
+}
+
+class KinderGarden {
+  -List<RewardComponent> babies
+  +KinderGarden()
+  +getBabies(): List<RewardComponent>
+  +checkBabies()
+}
+
+RewardComponent <|.. KinderGardenBaby
+RewardComponent <|.. RewardDecorator
+RewardDecorator <|-- StickerRewardComponent
+RewardDecorator <|-- CertificateReward
+RewardDecorator <|-- WeekReward
+RewardDecorator <|-- BookReward
+
+KinderGarden --> RewardComponent
+BookReward --> Book
+Book --> BookState
+
+@enduml

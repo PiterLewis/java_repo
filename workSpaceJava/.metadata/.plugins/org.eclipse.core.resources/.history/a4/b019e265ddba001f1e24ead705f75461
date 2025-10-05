@@ -1,0 +1,17 @@
+package practicaFinal;
+
+
+public abstract class Arma {
+    protected String nombre;
+    protected int danioBase;
+
+    public Arma(String nombre, int danioBase) {
+        this.nombre = nombre;
+        this.danioBase = danioBase;
+    }
+
+	public Integer getDanio() {
+		return this.danioBase;
+	}
+	
+}

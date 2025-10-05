@@ -1,0 +1,27 @@
+package com.utad.poo.practica;
+
+import java.util.Scanner;
+
+public class Ejercicio7 {
+
+	private static Object num;
+
+	public static double espacio(double num, double vel, double res, double espInicial) {
+		
+		return espInicial + vel *num; 
+	}
+	
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner(System.in);
+		
+		double num = 0;
+		double vel = 3.2;
+		double res = 0;
+		double espInicial= 5.5;
+		
+		System.out.print("Introduce los segundos que lleva el objeto en movimiento : ");
+		num = scanner.nextDouble();
+		
+		System.out.printf("el resultado es : %2.f metros.\n", Ejercicio7.num);
+	}
+}

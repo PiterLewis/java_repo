@@ -1,0 +1,8 @@
+package practica6;
+
+public class Scheduler {
+	
+	public static void main(String[] args) {
+		Process programa1 = new Process("programaNormal", 2);
+	}
+}

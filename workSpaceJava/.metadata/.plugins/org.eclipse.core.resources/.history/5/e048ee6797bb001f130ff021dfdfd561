@@ -1,0 +1,13 @@
+package BattleTerminal;
+
+public class Explorador extends Jugador {
+    public Explorador(String nombre) {
+        super(nombre, 100, new Escopeta("Escopeta", 60));
+    }
+
+    @Override
+    public void usarHabilidad() {
+        System.out.println(nombre + " activa Movimiento Rápido.");
+        habilidad.activar();
+    }
+}

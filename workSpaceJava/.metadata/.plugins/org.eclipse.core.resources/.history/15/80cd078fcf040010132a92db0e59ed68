@@ -1,0 +1,9 @@
+package patronState;
+
+public class TrafficLightTest {
+	public static void main(String[] args) {
+		TrafficLight trafficLight = new TrafficLight(new Verde());
+		trafficLight.show();
+		trafficLight.setTrafficLightState(new Amber);
+	}
+}

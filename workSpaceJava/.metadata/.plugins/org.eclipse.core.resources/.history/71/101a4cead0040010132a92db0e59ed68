@@ -1,0 +1,7 @@
+package patronState;
+
+public class Verde implements TrafficLightState{
+	public void show() {
+		System.out.println("Verde");
+	}
+}

@@ -1,0 +1,99 @@
+package practicaFinal;
+import java.util.ArrayList;
+
+import java.util.ArrayList;
+
+public class Partida {
+    private Tablero tablero;
+    private ArrayList<Jugador> jugadores;
+
+    public Partida() {
+        tablero = new Tablero(12, 12); // Tablero inicial de 12x12
+        jugadores = new ArrayList<>();
+    }
+
+    public void iniciar() {
+        // Añadir jugadores al juego
+        jugadores.add(new Soldado("Jugador 1"));
+        jugadores.add(new Explorador("Jugador 2"));
+        
+        // Mostrar GUI
+        tablero.mostrar();
+    }
+
+    public void reducirTablero() {
+        tablero.reducirDimensiones();
+    }
+}
+/*import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.Random;
+
+public class Partida {
+    private JFrame frame;
+    private JPanel boardPanel;
+    private int size = 12;
+    private JButton[][] grid;
+    private ArrayList<Jugador> jugadores;
+    private int ronda = 1;
+
+    public Partida() {
+        jugadores = new ArrayList<>();
+        iniciarJugadores();
+        configurarGUI();
+    }
+
+    private void iniciarJugadores() {
+        jugadores.add(new Soldado("Jugador 1"));
+        jugadores.add(new Explorador("Jugador 2"));
+        jugadores.add(new Medico("Jugador 3"));
+        jugadores.add(new Ingeniero("Jugador 4"));
+    }
+
+    private void configurarGUI() {
+        frame = new JFrame("Battle Royale");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new BorderLayout());
+        frame.setSize(800, 800);
+
+        boardPanel = new JPanel();
+        boardPanel.setLayout(new GridLayout(size, size));
+        grid = new JButton[size][size];
+        
+    }
+        // Inicializar el tablero
+        
+        private void reducirMapa() {
+            int margin = (ronda <= 6) ? 1 : 0; // Reducción progresiva hasta 4x4
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (i < margin || i >= size - margin || j < margin || j >= size - margin) {
+                        grid[i][j].setEnabled(false);
+                        grid[i][j].setBackground(Color.DARK_GRAY);
+                    }
+                }
+            }
+            size -= 2; // Reducir dimensiones del tablero
+            actualizarTablero();
+        }
+
+        private void actualizarTablero() {
+            boardPanel.removeAll();
+            boardPanel.setLayout(new GridLayout(size, size));
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    boardPanel.add(grid[i][j]);
+                }
+            }
+            boardPanel.revalidate();
+            boardPanel.repaint();
+        }
+
+        public static void main(String[] args) {
+            new Partida();
+        }
+    }
+*/

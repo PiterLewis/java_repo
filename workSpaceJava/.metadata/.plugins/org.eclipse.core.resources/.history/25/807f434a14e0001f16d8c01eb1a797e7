@@ -1,0 +1,87 @@
+package taskmanager;
+
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import java.time.LocalDate;
+
+public class TaskGUI extends Application {
+    private TaskManager taskManager = new TaskManager();
+    private ListView<String> taskListView;
+
+    @Override
+    public void start(Stage primaryStage) {
+        primaryStage.setTitle("Task Manager");
+
+        // Elementos de la UI
+        TextField titleField = new TextField();
+        titleField.setPromptText("Título de la tarea");
+
+        Button addButton = new Button("Agregar Tarea");
+        taskListView = new ListView<>();
+        Button completeButton = new Button("Marcar Completada");
+        Button deleteButton = new Button("Eliminar");
+
+        // Contenedor principal
+        VBox layout = new VBox(10);
+        layout.getChildren().addAll(titleField, addButton, taskListView, completeButton, deleteButton);
+        layout.setPadding(new Insets(10));
+
+        // Evento para agregar tarea
+        addButton.setOnAction(e -> {
+            String title = titleField.getText();
+            if (!title.isEmpty()) {
+                Task task = new Task(title, "Sin descripción", LocalDate.now().plusDays(3), "General", Priority.MEDIUM);
+                taskManager.addTask(task);
+                updateTaskList();
+                titleField.clear();
+            }
+        });
+
+        // Evento para marcar como completada
+        completeButton.setOnAction(e -> {
+            String selected = taskListView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                int id = extractTaskId(selected);
+                taskManager.markTaskAsCompleted(id);
+                updateTaskList();
+            }
+        });
+
+        // Evento para eliminar tarea
+        deleteButton.setOnAction(e -> {
+            String selected = taskListView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                int id = extractTaskId(selected);
+                taskManager.removeTask(id);
+                updateTaskList();
+            }
+        });
+
+        // Configurar y mostrar la ventana
+        Scene scene = new Scene(layout, 400, 300);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    // Actualiza la lista de tareas en la interfaz gráfica
+    private void updateTaskList() {
+        taskListView.getItems().clear();
+        for (Task task : taskManager.getAllTasks()) {
+            taskListView.getItems().add(task.getId() + " - " + task.getTitle() + " [" +
+                    (task.isCompleted() ? "Completada" : "Pendiente") + "]");
+        }
+    }
+
+    // Extrae el ID de la tarea desde el texto mostrado en la lista
+    private int extractTaskId(String taskText) {
+        return Integer.parseInt(taskText.split(" - ")[0]);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}

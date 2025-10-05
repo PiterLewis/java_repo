@@ -1,0 +1,58 @@
+package practicaFinal;
+import javax.swing.*;
+import java.awt.*;
+
+public class Tablero {
+    private int filas;
+    private int columnas;
+    private JButton[][] casillas;
+    private JFrame frame;
+
+    public Tablero(int filas, int columnas) {
+        this.filas = filas;
+        this.columnas = columnas;
+        frame = new JFrame("Battle Royale");
+        frame.setLayout(new GridLayout(filas, columnas));
+        casillas = new JButton[filas][columnas];
+
+        inicializarCasillas();
+    }
+
+    private void inicializarCasillas() {
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                casillas[i][j] = new JButton();
+                frame.add(casillas[i][j]);
+            }
+        }
+        frame.setSize(800, 800);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public void mostrar() {
+        frame.setVisible(true);
+    }
+
+    public void reducirDimensiones() {
+        // Desactivar casillas exteriores
+        for (int i = 0; i < columnas; i++) {
+            desactivarBoton(0, i); // Fila superior
+            desactivarBoton(filas - 1, i); // Fila inferior
+        }
+        for (int i = 1; i < filas - 1; i++) {
+            desactivarBoton(i, 0); // Columna izquierda
+            desactivarBoton(i, columnas - 1); // Columna derecha
+        }
+
+        // Reducir filas y columnas
+        filas -= 2;
+        columnas -= 2;
+
+        System.out.println("¡El tablero se ha reducido a " + filas + "x" + columnas + "!");
+    }
+
+    private void desactivarBoton(int fila, int columna) {
+        casillas[fila][columna].setEnabled(false);
+        casillas[fila][columna].setBackground(Color.VIOLET);
+    }
+}

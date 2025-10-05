@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename compilation unit &apos;IG.a.java&apos; to &apos;TextViewerFrame.java&apos;&#x0D;&#x0A;- Original project: &apos;poo1&apos;&#x0D;&#x0A;- Original element: &apos;IG.a.java&apos;&#x0D;&#x0A;- Renamed element: &apos;IG.TextViewerFrame.java&apos;" description="Rename compilation unit &apos;a.java&apos;" flags="2" id="org.eclipse.jdt.ui.rename.compilationunit" input="/src&lt;IG{a.java" name="TextViewerFrame.java" references="false" stamp="1732818993039" version="1.0"/>
+</session>

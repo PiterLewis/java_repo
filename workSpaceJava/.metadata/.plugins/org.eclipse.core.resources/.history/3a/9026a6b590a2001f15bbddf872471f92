@@ -1,0 +1,27 @@
+package practica6;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Collections;
+
+public class Scheduler {
+    private List<Process> miLista; 
+    private Integer maxProcesses;
+
+    public Scheduler(Integer maxProcesses) {
+        this.miLista = new ArrayList<>();
+        this.maxProcesses = maxProcesses;
+    }
+
+    // Añade un proceso y ordena por prioridad
+    public void add(Process process) {
+        if (miLista.size() < maxProcesses) {
+            miLista.add(process);
+            Collections.sort(miLista);
+        } else {
+            System.out.println("Límite de procesos alcanzado.");
+        }
+    }
+
+    // Obtiene el próximo proceso o devuelve un proceso nulo si no hay más
+    public Process next() {
+        // Nota: Pedí ayuda para simplificar este método usando el

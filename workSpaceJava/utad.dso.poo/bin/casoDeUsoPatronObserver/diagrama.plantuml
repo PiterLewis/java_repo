@@ -1,0 +1,96 @@
+@startuml
+
+'definicion de enum
+enum ESTADO {
+    NILOABRIO
+    ESTABIEN
+    NOESTAMAL
+    MALESTADO
+    SELOCOMIOELPERRO
+}
+
+'definicin de la clase Book
+class Book {
+    - String title
+    - String author
+    - ESTADO state
+    + Book(String title, String author, ESTADO state)
+    + String getTitle()
+    + void setTitle(String title)
+    + String getAuthor()
+    + void setAuthor(String author)
+    + ESTADO getState()
+    + void setState(ESTADO state)
+    + String toString()
+}
+
+'definición de la clase BookAlarm
+class BookAlarm {
+    - List<PullPushObserver> observadoresLista
+    - Book book
+    + void attach(PullPushObserver Observador)
+    + void dettach(PullPushObserver Observador)
+    + void notifyObservers()
+    + ESTADO getState()
+    + void setBook(Book book)
+}
+
+'definición de la clase Library
+class Library {
+    - BookAlarm librito
+    + Library()
+    + Library(BookAlarm librito)
+    + void devolverLibrito(Book book)
+    + BookAlarm getLibrito()
+    + void setLibrito(BookAlarm librito)
+}
+
+'definición de la interfaz PullPushModelObservable
+interface PullPushModelObservable {
+    + void attach(PullPushObserver Observador)
+    + void dettach(PullPushObserver Observador)
+    + void notifyObservers()
+}
+
+'definición de la interfaz PullPushObserver
+interface PullPushObserver {
+    + void notificar(PullPushModelObservable observable, Object o)
+}
+
+'definición de la clase Administracion
+class Administracion implements PullPushObserver {
+    + void notificar(PullPushModelObservable observable, Object o)
+}
+
+'definición de la clase Compras
+class Compras implements PullPushObserver {
+    + void notificar(PullPushModelObservable observable, Object o)
+}
+
+'definición de la clase Stock
+class Stock implements PullPushObserver {
+    + void notificar(PullPushModelObservable observable, Object o)
+}
+
+'relaciones
+
+'relación de composicion, Library tiene un BookAlarm
+Library  *--  BookAlarm : librito
+
+' Relación de agregación: BookAlarm tiene una lista de PullPushObserver
+BookAlarm o-- PullPushObserver : observadoresLista
+
+'hereda o implementa 
+BookAlarm <|-- PullPushModelObservable : hereda
+
+'dependencia: BookAlarm depende de Book
+BookAlarm ..> Book : usa
+
+
+
+Book  -->  ESTADO : state
+
+'dependencia: PullPushObserver depende de PullPushModelObservable
+PullPushObserver ..> PullPushModelObservable : usa
+
+@enduml

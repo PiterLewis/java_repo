@@ -1,0 +1,175 @@
+@startuml
+
+' ENUMS
+enum UserType {
+  +ALUMNO
+  +PROFESOR
+  -loanDays : int
+  +getLoanDays()
+}
+
+enum BookState {
+  NILOABRIO
+  ESTABIEN
+  NOESTAMAL
+  MALESTADO
+  SELOCOMIOELPERRO
+}
+
+' INTERFACES
+interface LoanState {
+  +admit()
+  +collect()
+  +devolve()
+  +setLoan(Loan)
+}
+
+interface NotificationStrategy {
+  +sendNotification(user, loan)
+}
+
+interface PullPushObserver {
+  +update(observable, object)
+}
+
+interface PullPushModelObservable {
+  +addObserver(o)
+  +removeObserver(o)
+  +updateObservers()
+}
+
+' CLASES PRINCIPALES
+class Loan {
+  -loanT : LoanState
+  -user : LibraryUser
+  -book : Book
+  -creationDate : LocalDate
+  -pickupDate : LocalDate
+  -strategy : NotificationStrategy
+  -observers : List<PullPushObserver>
+  +setStrategy(s)
+  +getStrategy()
+  +setBook(b)
+  +getBook()
+  +setUser(u)
+  +getUser()
+  +setCreationDate(date)
+  +getCreationDate()
+  +setPickupDate(date)
+  +getPickupDate()
+  +setState(state)
+  +getLoanT()
+  +addObserver(o)
+  +removeObserver(o)
+  +updateObservers()
+}
+
+class LibraryUser {
+  -name : String
+  -email : String
+  -active : boolean
+  -userType : UserType
+  +getName()
+  +getEmail()
+  +isActive()
+  +getUserType()
+}
+
+class Book {
+  -title : String
+  -author : String
+  -bookState : BookState
+  +toString()
+}
+
+class Library {
+  -notificationManager : PullPushModelObservable
+  +getNotificationManager()
+  +setNotificationManager()
+}
+
+class LoansLibrary {
+  +processLibraryLoan(Loan)
+  +returnBook(Book, Loan)
+}
+
+' STATES
+class CreatedState {
+  +admit()
+  +collect()
+  +devolve()
+  +setLoan(Loan)
+}
+
+class AdmittedState {
+  +admit()
+  +collect()
+  +devolve()
+  +setLoan(Loan)
+}
+
+class CursedState {
+  +admit()
+  +collect()
+  +devolve()
+  +setLoan(Loan)
+}
+
+class FinalizedState {
+  +admit()
+  +collect()
+  +devolve()
+  +setLoan(Loan)
+}
+
+class RejectedState {
+  +admit()
+  +collect()
+  +devolve()
+  +setLoan(Loan)
+}
+
+' STRATEGIES
+class PushNotificationStrategy {
+  +sendNotification(user, loan)
+}
+
+class CreatedPushNotificationStrategy {
+  +sendNotification(user, loan)
+}
+
+class PickupPushNotificationStrategy {
+  +sendNotification(user, loan)
+}
+
+class FinishedPushNotificationStrategy {
+  +sendNotification(user, loan)
+}
+
+' RELACIONES
+Loan --> LibraryUser : has
+Loan --> Book : has
+Loan --> LoanState : uses
+Loan --> NotificationStrategy : uses
+Loan --> PullPushObserver
+
+LoanState <|.. CreatedState
+LoanState <|.. AdmittedState
+LoanState <|.. CursedState
+LoanState <|.. FinalizedState
+LoanState <|.. RejectedState
+
+NotificationStrategy <|.. PushNotificationStrategy
+NotificationStrategy <|.. CreatedPushNotificationStrategy
+NotificationStrategy <|.. PickupPushNotificationStrategy
+NotificationStrategy <|.. FinishedPushNotificationStrategy
+
+PullPushObserver <|.. LibraryUser
+PullPushModelObservable <|.. Loan
+
+LoansLibrary --> Library : extends
+LoansLibrary --> Loan : uses
+
+LibraryUser --> UserType : uses
+Book --> BookState : uses
+@enduml

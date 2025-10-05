@@ -1,0 +1,9 @@
+package taskmanager;
+
+public class TaskGui {
+	
+	//metodos
+	public void start(Stage primaryStage);
+	private void createTaskForm();
+	private void diplayTasks();
+}

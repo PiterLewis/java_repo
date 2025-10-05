@@ -1,0 +1,48 @@
+@startuml
+'Autor : Santiago García Domínguez 2ºINSO A
+' Describimos las clases e interfaz con sus métodos
+' y atributos, describimos la relación entre ellas
+interface Consulta {
+  + examinarNinios() : String
+  + enviarFactura() : String
+  + enviarResultado() : String
+}
+
+class NoHayDoctor {
+  + examinarNinios() : String
+  + enviarFactura() : String
+  + enviarResultado() : String
+}
+'Relación de implements
+NoHayDoctor -|> Consulta
+
+class DoctorWangEstrategia {
+  + examinarNinios() : String
+  + enviarFactura() : String
+  + enviarResultado() : String
+}
+DoctorWangEstrategia -|> Consulta
+
+class DoctorFongEstrategia {
+  + examinarNinios() : String
+  + enviarFactura() : String
+  + enviarResultado() : String
+}
+DoctorFongEstrategia -|> Consulta
+
+class Guarderia {
+  - pasar : Consulta
+  + Guarderia()
+  + Guarderia(Consulta pasar)
+  + analisisGeneral() : void
+  + setPasar(Consulta pasar) : void
+}
+Guarderia --> Consulta : tiene una
+
+class ProbarEstrategias {
+  + main(args : String[]) : void
+}
+ProbarEstrategias ..> Guarderia : crea/usa
+
+'final del plantuml
+@enduml

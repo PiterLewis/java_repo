@@ -1,0 +1,14 @@
+package patronState;
+
+public class TrafficLight {
+	private TrafficLightState trafficLightState;
+	
+	public TrafficLight(TrafficLightState trafficLightState) {
+		super();
+		this.trafficLightState = trafficLightState;
+	}
+	
+	public TrafficLight getTrafficLightState() {
+		return trafficLightState;
+	}
+}

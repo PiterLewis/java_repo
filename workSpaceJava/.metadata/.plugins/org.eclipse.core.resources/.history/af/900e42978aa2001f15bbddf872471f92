@@ -1,0 +1,38 @@
+package practica6;
+
+public class Process implements Comparable<Process>{
+	
+	private static Integer numeroDeProcesosCreados;
+	protected Integer pid;
+	protected Integer priority;
+	protected String nombre;
+	
+	public static Integer DEF_PRIORITY = 0;
+	//public static Integer DEF_ID = 0;
+	
+	static {
+		numeroDeProcesosCreados = 0;
+	}
+	
+	public Process (String nombre) {
+		
+		this(Process.DEF_PRIORITY, nombre);
+	}
+	
+	public Process (Integer priority, String nombre) {
+	
+		super();
+		this.priority = priority;
+		this.nombre = nombre;
+		this.pid = ++numeroDeProcesosCreados;
+		
+	}
+	
+	public int compareTo(Process otroProceso) {
+		
+		return this.priority.compareTo(otroProceso.priority);
+	}
+	
+	public String 
+	
+}

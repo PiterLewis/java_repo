@@ -1,0 +1,17 @@
+package practicaFinal;
+import java.util.Random;
+
+public class Main{
+    public static void main(String[] args) {
+        Partida partida = new Partida();
+        partida.iniciar();
+
+        // Simulación de turnos y reducción del tablero
+        for (int ronda = 1; ronda <= 5; ronda++) {
+            System.out.println("Ronda " + ronda);
+            if (ronda % 2 == 0) { // Reducir el tablero cada 2 rondas
+                partida.reducirTablero();
+            }
+        }
+    }
+}

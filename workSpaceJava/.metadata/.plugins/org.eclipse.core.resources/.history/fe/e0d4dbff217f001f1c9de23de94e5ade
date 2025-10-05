@@ -1,0 +1,30 @@
+package com.utad.poo.practica;
+
+import java.util.Scanner;
+
+public class Ejercicio7 {
+
+    // Method to calculate the total distance traveled
+    public static double espacio(double num, double vel, double espInicial) {
+        return espInicial + vel * num;  // Formula: x = x0 + v * t
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        
+        double vel = 3.2;
+        double espInicial = 5.5;
+        
+        double num = scanner.nextDouble();
+        double resultado = espacio(num, vel, espInicial);
+        System.out.print("Introduce los segundos que lleva el objeto en movimiento: ");
+       
+
+        
+        
+
+        
+        System.out.printf("El resultado es: %.2f metros.\n", resultado);
+    }
+}

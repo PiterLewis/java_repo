@@ -1,0 +1,8 @@
+package practicaFinal;
+
+public class CanionPlasma extends Arma {
+	
+	public CanionPlasma(String nombre, int danioBase) {
+		super("Canion de Plasma", 120);
+	}
+}

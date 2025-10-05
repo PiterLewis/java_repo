@@ -1,0 +1,5 @@
+package patronState;
+
+public class Ambar implements TrafficLightState {
+	
+}

@@ -1,0 +1,11 @@
+package patronState;
+
+public class Ambar implements TrafficLightState {
+
+	@Override
+	public void show() {
+		System.out.println("Amarillooo");
+		
+	}
+	
+}

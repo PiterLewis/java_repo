@@ -1,0 +1,7 @@
+package BattleTerminal;
+
+public class Fusil extends Arma {
+    public Fusil(String nombre, Integer danioBase) {
+        super("Fusil", 40);
+    }
+}

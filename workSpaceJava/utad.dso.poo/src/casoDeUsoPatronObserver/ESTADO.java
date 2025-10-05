@@ -1,0 +1,5 @@
+package casoDeUsoPatronObserver;
+
+public enum ESTADO {
+	NILOABRIO, ESTABIEN, NOESTAMAL, MALESTADO, SELOCOMIOELPERRO
+}

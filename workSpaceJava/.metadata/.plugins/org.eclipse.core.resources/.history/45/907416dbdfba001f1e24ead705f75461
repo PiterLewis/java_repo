@@ -1,0 +1,27 @@
+package practicaFinal;
+
+public abstract class Jugador {
+    protected String nombre;
+    protected int vida;
+    protected Arma arma;
+    protected HabilidadEspecial habilidad;
+
+    public Jugador(String nombre, int vida, Arma arma, HabilidadEspecial habilidad) {
+        this.nombre = nombre;
+        this.vida = vida;
+        this.arma = arma;
+        this.habilidad = habilidad;
+    }
+
+    public abstract void usarHabilidad();
+    
+    public void atacar(Jugador enemigo) {
+        int danio = arma.getDanio();
+        enemigo.recibirDanio(danio);
+    }
+
+    public void recibirDanio(int danio) {
+        this.vida -= danio;
+        System.out.println(nombre + " recibe " + danio + " de daño. Vida restante: " + vida);
+    }
+}
