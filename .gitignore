@@ -1,0 +1,25 @@
+# Ignorar archivos compilados
+/bin/
+*.class
+
+# Ignorar archivos temporales de IDEs
+*.log
+*.tmp
+*.swp
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# VS Code
+.vscode/
+
+# Mac / Windows
+.DS_Store
+Thumbs.db
